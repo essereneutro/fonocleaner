@@ -2033,18 +2033,18 @@ enum Tema {
               blue: Double(hex & 0xFF) / 255)
     }
 
-    static var bg: Color       { chiaro ? c(0xF3EFE9) : c(0x141218) }
-    static var bg2: Color      { chiaro ? c(0xE9E3DB) : c(0x0E0C11) }
-    static var card: Color     { chiaro ? c(0xF9F6F2) : c(0x1C1920) }
-    static var cardTop: Color  { chiaro ? c(0xFFFFFF) : c(0x221E27) }
-    static var accent: Color   { chiaro ? c(0x4F8A6E) : c(0x9CC7B0) }   // salvia
-    static var accent2: Color  { chiaro ? c(0xB5703C) : c(0xE6B087) }   // albicocca
-    static var blu: Color      { chiaro ? c(0x5866B0) : c(0x9AA6E0) }   // pervinca
-    static var bluSoft: Color  { chiaro ? c(0x7C87C6) : c(0x7480C0) }
+    static var bg: Color       { chiaro ? c(0xF4EEE6) : c(0x15120F) }
+    static var bg2: Color      { chiaro ? c(0xEAE2D7) : c(0x0E0C0A) }
+    static var card: Color     { chiaro ? c(0xFCF9F4) : c(0x1E1A17) }
+    static var cardTop: Color  { chiaro ? c(0xFFFFFF) : c(0x241F1B) }
+    static var accent: Color   { chiaro ? c(0x946639) : c(0xCFA679) }   // legno (caramello)
+    static var accent2: Color  { chiaro ? c(0xB85C3C) : c(0xE0906F) }   // terracotta (attenzione)
+    static var blu: Color      { chiaro ? c(0x5866B0) : c(0x9FA7DC) }   // pervinca
+    static var bluSoft: Color  { chiaro ? c(0x7C87C6) : c(0x7A82BE) }
     static var rosso: Color    { chiaro ? c(0xB4536A) : c(0xDC7F8A) }   // rosa antico
     static var rossoTenue: Color { chiaro ? c(0xA6485E) : c(0xE6A0A8) }
     /// testo e icone sopra un pulsante pieno di colore
-    static var suAccento: Color { chiaro ? c(0xFCFAF7) : c(0x1A1420) }
+    static var suAccento: Color { chiaro ? c(0xFDFAF5) : c(0x1C1510) }
 
     /// Inchiostro: bianco sul tema scuro, prugna quasi nero sul chiaro.
     /// Sul chiaro i testi secondari (opacità medie) sono un po' più pieni,
@@ -2052,11 +2052,11 @@ enum Tema {
     static func ink(_ a: Double) -> Color {
         if !chiaro { return Color.white.opacity(a) }
         let alfa = a >= 0.3 ? min(1, a + 0.15) : a
-        return c(0x231D29).opacity(alfa)
+        return c(0x2A211B).opacity(alfa)
     }
 
     /// Fondo "incavato" (riquadri del log): più scuro sul tema scuro, appena velato sul chiaro.
     static func incavo(_ a: Double) -> Color {
-        chiaro ? c(0x231D29).opacity(a * 0.18) : Color.black.opacity(a)
+        chiaro ? c(0x2A211B).opacity(a * 0.18) : Color.black.opacity(a)
     }
 }

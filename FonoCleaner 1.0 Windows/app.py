@@ -97,14 +97,8 @@ from strings import L                                  # noqa: E402
 # Il chiaro non è il negativo dello scuro: fondi avorio caldi, testo prugna quasi nero
 # e gli stessi colori più profondi (i pastello su fondo chiaro non si leggerebbero).
 TEMI = {
-    "scuro": dict(BG="#141218", BG2="#0e0c11", CARD="#1c1920", CARD_HI="#252029", BORDER="#302b35",
-                  FG="#efeae4", MUTED="#a59ea9", FAINT="#7c7482",
-                  ACCENT="#9cc7b0", AMBRA="#e6b087", BLU="#9aa6e0", ROSSO="#dc7f8a", VIOLA="#b4a3d9",
-                  SCURO="#1a1420", LOG_BG="#0e0c11", LOG_FG="#b9b1bb"),
-    "chiaro": dict(BG="#f3efe9", BG2="#e9e3db", CARD="#fbf9f6", CARD_HI="#ede7df", BORDER="#ddd5cc",
-                   FG="#231d29", MUTED="#5f5766", FAINT="#8d8492",
-                   ACCENT="#4f8a6e", AMBRA="#b5703c", BLU="#5866b0", ROSSO="#b4536a", VIOLA="#7a63b0",
-                   SCURO="#fcfaf7", LOG_BG="#efe9e1", LOG_FG="#4a4250"),
+    "scuro": dict(BG="#15120f", BG2="#0e0c0a", CARD="#1e1a17", CARD_HI="#2a2420", BORDER="#362f29", FG="#f0e9e1", MUTED="#a89e94", FAINT="#7d7369", ACCENT="#cfa679", AMBRA="#e0906f", BLU="#9fa7dc", ROSSO="#dc7f8a", VIOLA="#b4a3d9", SCURO="#1c1510", LOG_BG="#0e0c0a", LOG_FG="#bdb2a8"),
+    "chiaro": dict(BG="#f4eee6", BG2="#eae2d7", CARD="#fcf9f4", CARD_HI="#efe7dc", BORDER="#ddd2c4", FG="#2a211b", MUTED="#62574d", FAINT="#8f8478", ACCENT="#946639", AMBRA="#b85c3c", BLU="#5866b0", ROSSO="#b4536a", VIOLA="#7a63b0", SCURO="#fdfaf5", LOG_BG="#efe7dc", LOG_FG="#4d4239"),
 }
 # SCURO = testo sopra i pulsanti pieni di colore (scuro sul tema scuro, chiaro sul chiaro)
 TEMA = "scuro"

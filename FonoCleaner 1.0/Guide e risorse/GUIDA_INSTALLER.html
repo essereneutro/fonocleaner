@@ -6,16 +6,16 @@
 <title>FonoCleaner — Creare l'installer</title>
 <style>
   :root{
-    --bg:#141218; --card:#1c1920; --card2:#221e27;
-    --txt:#efeae4; --dim:#a59ea9; --faint:#7c7482;
-    --accent:#9cc7b0; --accent2:#e6b087; --danger:#dc7f8a;
+    --bg:#15120f; --card:#1e1a17; --card2:#26201c;
+    --txt:#f0e9e1; --dim:#a89e94; --faint:#7d7369;
+    --accent:#cfa679; --accent2:#e0906f; --danger:#dc7f8a;
     --line:rgba(255,255,255,.06);
   }
   @media (prefers-color-scheme: light){
     :root:not([data-theme="dark"]){
-      --bg:#f6f3ef; --card:#fffdfa; --card2:#f1ede8;
-      --txt:#1c1920; --dim:#5a616b; --faint:#8a909a;
-      --accent:#4f8a70; --accent2:#b9784a; --danger:#b5535f;
+      --bg:#f4eee6; --card:#fcf9f4; --card2:#efe7dc;
+      --txt:#2a211b; --dim:#62574d; --faint:#8f8478;
+      --accent:#946639; --accent2:#b85c3c; --danger:#b4536a;
       --line:rgba(0,0,0,.08);
     }
   }
@@ -39,7 +39,7 @@
     border-radius:14px;padding:6px 20px;margin:14px 0}
   .step{display:flex;gap:14px;margin:18px 0}
   .num{width:28px;height:28px;border-radius:8px;flex-shrink:0;
-    background:var(--accent);color:#06281f;font-weight:800;font-size:14px;
+    background:var(--accent);color:#1c1510;font-weight:800;font-size:14px;
     display:flex;align-items:center;justify-content:center}
   .step .body{flex:1}
   .step h3{font-size:14.5px;font-weight:700;margin:3px 0 4px;color:var(--txt)}
@@ -49,10 +49,10 @@
   .cmd{display:block;background:var(--card2);border:1px solid var(--line);
     border-radius:8px;padding:11px 14px;margin:9px 0;color:var(--accent);
     font-family:ui-monospace,Menlo,monospace;font-size:13px;overflow-x:auto;white-space:pre}
-  .warn{background:rgba(250,184,90,.08);border:1px solid rgba(250,184,90,.25);
+  .warn{background:rgba(224,144,111,.08);border:1px solid rgba(224,144,111,.25);
     border-radius:10px;padding:13px 16px;margin:14px 0;font-size:13px;color:var(--txt)}
   .warn b{color:var(--accent2)}
-  .ok{background:rgba(92,199,176,.08);border:1px solid rgba(92,199,176,.25);
+  .ok{background:rgba(207,166,121,.08);border:1px solid rgba(207,166,121,.25);
     border-radius:10px;padding:13px 16px;margin:14px 0;font-size:13px;color:var(--txt)}
   .ok b{color:var(--accent)}
   ul{margin:6px 0 6px 2px;list-style:none}
