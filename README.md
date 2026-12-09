@@ -39,6 +39,12 @@ Get the latest version from **[Releases](../../releases)**.
 - **Windows:** if SmartScreen appears, click **More info → Run anyway**.
 - **Antivirus:** a few engines may flag the app with generic or AI-based detections (common for apps built with PyInstaller or that download tools on first launch). These are false positives: the source code is public. See the VirusTotal links in [Releases](../../releases).
 
+## Support
+
+FonoCleaner is free and always will be. If it saves you time, you can buy me a coffee:
+
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/essereneutro)
+
 ## Privacy
 
 Everything happens on your computer. FonoCleaner collects no data and goes online only to download its tools on first launch.
@@ -71,3 +77,5 @@ Al primo avvio l'app scarica i suoi strumenti (serve internet una volta). Su Mac
 Alcuni antivirus possono segnalare l'app con rilevamenti generici: sono falsi positivi, il codice è pubblico (link VirusTotal nelle [Releases](../../releases)).
 
 Tutto avviene sul tuo computer: FonoCleaner non raccoglie dati.
+
+FonoCleaner è gratis e lo resterà. Se ti è utile, puoi offrirmi un caffè su [Ko-fi](https://ko-fi.com/essereneutro).
