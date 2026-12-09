@@ -3,8 +3,8 @@
 ================================================================================
 
 Questo pacchetto contiene il CODICE dell'app. Per trasformarlo in un'app vera e
-in un .dmg da dare agli amici, va compilato una volta in Xcode. Gli amici NON
-devono fare niente di tutto questo: ricevono solo il .dmg finito.
+in un .dmg da distribuire, va compilato una volta in Xcode. Chi usa l'app NON
+deve fare niente di tutto questo: scarica solo il .dmg finito.
 
 
 COSA TI SERVE (solo a te, una volta)
@@ -26,7 +26,7 @@ PASSO 1 — CREA IL PROGETTO XCODE
 
    NOTA: i file .swift del pacchetto si chiamano ancora "Normalizzatore..."
    all'interno (NormalizzatoreApp.swift ecc.): va benissimo, sono solo nomi
-   interni. Quello che vedono gli amici è "FonoCleaner" (impostato in Info.plist).
+   interni. Quello che vede chi usa l'app è "FonoCleaner" (impostato in Info.plist).
 
 
 PASSO 2 — SOSTITUISCI I FILE CON QUELLI DEL PACCHETTO
@@ -85,7 +85,7 @@ L'app deve poter eseguire comandi e installare ffmpeg, quindi NON va in sandbox.
 2. Scheda "Signing & Capabilities"
 3. Se è presente "App Sandbox", rimuovilo (clic sulla X).
 4. In "Signing": Team = None. Signing Certificate = "Sign to Run Locally"
-   (va benissimo, è l'app non firmata per uso tra amici).
+   (va benissimo: l'app non è firmata).
 
 
 PASSO 5 — COMPILA
@@ -111,22 +111,21 @@ PASSO 6 — CREA IL DMG
 1. Copia "FonoCleaner.app" nella cartella "build_tools" di questo pacchetto.
 2. In Terminale, dentro "build_tools":
        bash crea_dmg.sh
-3. Ottieni "FonoCleaner.dmg" — questo è il file da dare agli amici.
+3. Ottieni "FonoCleaner.dmg" — questo è il file da distribuire (Releases di GitHub).
 
 
 PASSO 7 — PROVA E DISTRIBUISCI
 --------------------------------------------------------------------------------
 - Apri il .dmg, trascina l'app in Applicazioni, provala sul tuo Mac.
 - Al primo avvio l'app installerà Homebrew + ffmpeg (serve internet).
-- Per gli amici: mandagli il .dmg e il Leggimi (README.html è già dentro il dmg).
-  Ricordagli la nota sullo sblocco (clic destro > Apri, o il comando xattr nel
+- Il Leggimi (README.html) è già dentro il dmg. Spiega lo sblocco al primo avvio (clic destro > Apri, o il comando xattr nel
   README) perché l'app non è firmata con account Apple a pagamento.
 
 
 NOTE
 --------------------------------------------------------------------------------
-- Se un amico ha un Mac molto vecchio (prima di macOS 12 Monterey) l'app non
-  parte: richiede macOS 12 o superiore.
+- Su un Mac molto vecchio (prima di macOS 13.5 Ventura) l'app non parte:
+  richiede macOS 13.5 o superiore.
 - Tutto il lavoro resta sul Mac dell'utente: nessun dato viene inviato online
   (l'unica connessione serve per scaricare Homebrew/ffmpeg la prima volta).
 ================================================================================

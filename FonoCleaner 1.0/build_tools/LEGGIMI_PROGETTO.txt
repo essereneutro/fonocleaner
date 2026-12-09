@@ -26,7 +26,7 @@ build_tools/
    ISTRUZIONI_BUILD.txt → come compilare in Xcode (passo passo)
    LEGGIMI_PROGETTO.txt → questo file
 
-README.html          → Leggimi per gli amici (bilingue IT/EN) — va nel dmg
+README.html          → Leggimi per chi usa l'app (bilingue IT/EN) — va nel dmg
 GUIDA_AUDIO.html     → guida LUFS/crest factor (bilingue IT/EN) — va nel dmg
 GUIDA_INSTALLER.html → come creare il dmg (solo per te, NON nel dmg)
 icona.png            → icona (usata dai readme)
@@ -54,7 +54,7 @@ icona.png            → icona (usata dai readme)
 --------------------------------------------------------------------------------
   NOTE TECNICHE
 --------------------------------------------------------------------------------
-- App non firmata (uso tra amici). Al primo avvio gli amici la sbloccano con
+- App non firmata. Al primo avvio chi la usa la sblocca con
   clic destro > Apri, oppure col comando xattr (spiegato nel README).
 - Al primo avvio installa da sola ffmpeg + sox + mutagen (serve internet).
 - Nessun dato lascia il Mac.

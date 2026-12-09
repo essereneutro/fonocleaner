@@ -1,13 +1,14 @@
 FONOCLEANER 1.0 - VERSIONE WINDOWS (sorgente da compilare)
 =======================================================
 
-Stessa app della 1.0 per Mac: home con Controllo / Suono / Ordine /
-Salute / Avvio veloce, preset, finestra di conferma, tastiera, IT/EN.
+Stessa app della 1.0 per Mac: home con Suono / Ordine / Salute /
+Avvio veloce, preset, finestra di conferma, tastiera, IT/EN,
+tema scuro e chiaro.
 
 Il .exe si crea SU WINDOWS (non si puo' fare dal Mac).
 
 -------------------------------------------------------
-PER CREARE FonoCleaner.exe DA INVIARE AGLI AMICI
+PER CREARE FonoCleaner.exe
 -------------------------------------------------------
 1. Serve Python 3 installato sul PC Windows:
    https://www.python.org/downloads/
@@ -17,8 +18,9 @@ PER CREARE FonoCleaner.exe DA INVIARE AGLI AMICI
    Installa da solo PyInstaller e mutagen e crea l'app.
 
 3. A fine processo l'app e' in:  dist\FonoCleaner.exe
-   Invia agli amici FonoCleaner.exe + "Readme EN-ITA.html" + "Guide EN-ITA.html".
-   A loro non serve Python: i motori sono dentro l'exe.
+   Da distribuire: FonoCleaner.exe + "Readme EN-ITA.html" + "Guide EN-ITA.html"
+   (per esempio in uno zip nelle Releases di GitHub).
+   A chi la usa non serve Python: i motori sono dentro l'exe.
 
 -------------------------------------------------------
 PER PROVARLA SUBITO SENZA COMPILARE
@@ -31,12 +33,12 @@ COSA C'E' DENTRO
 app.py              l'app (finestra + avvio dei motori)
 strings.py          testi italiano/inglese (presi dalla versione Mac)
 icona.ico           icona dell'app
-logo.png            logo mostrato nell'app
+logo*.png           logo mostrato nell'app (una misura per ogni scala dello schermo)
 engine\             i motori:
   cleanup.py          pulizia
   convert.py          Converti: formato, frequenza, bit (sox)
   tagmap.py           tag e copertine tra formati diversi
-  scan.py             Controllo libreria, quarantene e copie
+  scan.py             Controllo libreria
   normtag.py          marcatore dei brani gia' normalizzati
   normalize.py        normalizzazione LUFS (ffmpeg)
   rename.py           rinomina
@@ -45,7 +47,7 @@ engine\             i motori:
   common.py           funzioni condivise
 compila.bat         crea il .exe
 Avvia_FonoCleaner.bat  prova senza compilare
-Readme EN-ITA.html  guida all'app per gli amici (IT/EN)
+Readme EN-ITA.html  guida all'app (IT/EN)
 Guide EN-ITA.html   "Capire l'audio" (IT/EN)
 
 -------------------------------------------------------

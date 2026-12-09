@@ -3,7 +3,7 @@ FONOCLEANER 1.0 — progetto Mac (da compilare in Xcode)
 
 CONTENUTO
   Progetto Xcode/      il progetto da aprire e compilare
-  build_tools/         lo script per creare il .dmg da inviare agli amici
+  build_tools/         lo script per creare il .dmg da distribuire
   Guide e risorse/     guide HTML (audio, README) e icona
 
 PER OTTENERE L'APP
@@ -30,8 +30,8 @@ COSA FA LA 1.0
   - Salute: il controllo della libreria, stile CleanMyMac. Una scansione
     che non tocca niente: file di servizio, file di analisi delle DAW,
     cartelle vuote, nomi, brani da normalizzare e, se spuntati, loudness
-    fuori target, file rotti, doppioni e falso stereo. Mostra dove va lo
-    spazio, gestisce quarantene e copie, le voci si possono ignorare.
+    fuori target, file rotti, doppioni e falso stereo. Le voci si possono
+    ignorare.
     "Sistema tutto" apre l'Avvio veloce.
   - Avvio veloce con conferma, su copia o sugli originali.
   - Preset, tastiera, italiano e inglese.
