@@ -1,0 +1,59 @@
+FONOCLEANER 1.0 - VERSIONE WINDOWS (sorgente da compilare)
+=======================================================
+
+Stessa app della 1.0 per Mac: home con Controllo / Suono / Ordine /
+Salute / Avvio veloce, preset, finestra di conferma, tastiera, IT/EN.
+
+Il .exe si crea SU WINDOWS (non si puo' fare dal Mac).
+
+-------------------------------------------------------
+PER CREARE FonoCleaner.exe DA INVIARE AGLI AMICI
+-------------------------------------------------------
+1. Serve Python 3 installato sul PC Windows:
+   https://www.python.org/downloads/
+   IMPORTANTE: durante l'installazione spunta "Add Python to PATH".
+
+2. Doppio clic su  compila.bat
+   Installa da solo PyInstaller e mutagen e crea l'app.
+
+3. A fine processo l'app e' in:  dist\FonoCleaner.exe
+   Invia agli amici FonoCleaner.exe + "Readme EN-ITA.html" + "Guide EN-ITA.html".
+   A loro non serve Python: i motori sono dentro l'exe.
+
+-------------------------------------------------------
+PER PROVARLA SUBITO SENZA COMPILARE
+-------------------------------------------------------
+Doppio clic su  Avvia_FonoCleaner.bat  (serve Python installato).
+
+-------------------------------------------------------
+COSA C'E' DENTRO
+-------------------------------------------------------
+app.py              l'app (finestra + avvio dei motori)
+strings.py          testi italiano/inglese (presi dalla versione Mac)
+icona.ico           icona dell'app
+logo.png            logo mostrato nell'app
+engine\             i motori:
+  cleanup.py          pulizia
+  convert.py          Converti: formato, frequenza, bit (sox)
+  tagmap.py           tag e copertine tra formati diversi
+  scan.py             Controllo libreria, quarantene e copie
+  normtag.py          marcatore dei brani gia' normalizzati
+  normalize.py        normalizzazione LUFS (ffmpeg)
+  rename.py           rinomina
+  health.py           doppioni e file rotti
+  bootstrap.py        scarica ffmpeg e sox al primo avvio
+  common.py           funzioni condivise
+compila.bat         crea il .exe
+Avvia_FonoCleaner.bat  prova senza compilare
+Readme EN-ITA.html  guida all'app per gli amici (IT/EN)
+Guide EN-ITA.html   "Capire l'audio" (IT/EN)
+
+-------------------------------------------------------
+NOTE
+-------------------------------------------------------
+- Primo avvio: scarica ffmpeg e sox (serve internet), poi non piu'.
+  Vanno in %LOCALAPPDATA%\FonoCleaner\tools.
+- Preset e ultimo preset usato: %APPDATA%\FonoCleaner.
+- L'exe non e' firmato: SmartScreen avvisa. La guida spiega cosa fare.
+- Su Windows la cartella si sceglie con "Scegli..." (niente trascinamento).
+- I motori sono dentro l'exe e partono senza finestre nere di terminale.

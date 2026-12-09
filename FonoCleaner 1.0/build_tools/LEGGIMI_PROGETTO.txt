@@ -1,0 +1,62 @@
+================================================================================
+  FONOCLEANER 1.0 — pacchetto completo del progetto
+================================================================================
+
+Questo è l'archivio completo e aggiornato di FonoCleaner, l'app Mac per gestire
+una collezione musicale lossless. Tutto ciò che serve è qui dentro.
+
+--------------------------------------------------------------------------------
+  COSA C'È
+--------------------------------------------------------------------------------
+Normalizzatore/Normalizzatore/        → il codice dell'app (progetto Xcode)
+   *.swift                            → codice interfaccia (incluso Localization.swift
+                                        per le lingue IT/EN)
+   Resources/                         → i motori (script shell + python):
+      engine.sh      normalizzazione loudness (ffmpeg, EBU R128)
+      resample.py     ricampionamento (sox + mutagen)
+      rename.sh      pulizia e capitalizzazione nomi
+      cleanup.sh     rimozione file di servizio macOS
+      bootstrap.sh   installa ffmpeg/sox/mutagen al primo avvio
+      tools.sh       utilità (spazio disco, verifica, ecc.)
+   Assets.xcassets/                   → icona dell'app
+   Info.plist, *.entitlements         → configurazione
+
+build_tools/
+   crea_dmg.sh        → crea il .dmg da distribuire
+   ISTRUZIONI_BUILD.txt → come compilare in Xcode (passo passo)
+   LEGGIMI_PROGETTO.txt → questo file
+
+README.html          → Leggimi per gli amici (bilingue IT/EN) — va nel dmg
+GUIDA_AUDIO.html     → guida LUFS/crest factor (bilingue IT/EN) — va nel dmg
+GUIDA_INSTALLER.html → come creare il dmg (solo per te, NON nel dmg)
+icona.png            → icona (usata dai readme)
+
+--------------------------------------------------------------------------------
+  LE 4 SCHEDE (flusso consigliato)
+--------------------------------------------------------------------------------
+  1 · Pulizia     togli i file di servizio macOS e i non-audio
+  2 · Ricampiona  96/192 kHz → 48 o 44.1 kHz, resta lossless
+  3 · Normalizza  tutti i brani allo stesso loudness (-16 LUFS), dinamica intatta
+  4 · Rinomina    nomi puliti e coerenti, con anteprima
+  + selettore lingua Italiano/English in alto a destra
+
+--------------------------------------------------------------------------------
+  COME RICOMPILARE (riassunto — dettagli in ISTRUZIONI_BUILD.txt)
+--------------------------------------------------------------------------------
+  1. Apri Xcode, crea un progetto macOS/App chiamato "FonoCleaner" (SwiftUI, Swift)
+  2. Sostituisci i file .swift di esempio con quelli in Normalizzatore/Normalizzatore
+  3. Aggiungi la cartella Resources (folder reference) e Assets.xcassets
+  4. Signing & Capabilities: togli App Sandbox, Team = None, "Sign to Run Locally"
+  5. Minimum Deployment: macOS 13
+  6. Play per provarla; Product > Archive > Distribute App > Copy App per esportarla
+  7. Copia FonoCleaner.app in build_tools, poi: bash crea_dmg.sh
+
+--------------------------------------------------------------------------------
+  NOTE TECNICHE
+--------------------------------------------------------------------------------
+- App non firmata (uso tra amici). Al primo avvio gli amici la sbloccano con
+  clic destro > Apri, oppure col comando xattr (spiegato nel README).
+- Al primo avvio installa da sola ffmpeg + sox + mutagen (serve internet).
+- Nessun dato lascia il Mac.
+- discorename (rinomina via Discogs) è un progetto SEPARATO, non incluso qui.
+================================================================================

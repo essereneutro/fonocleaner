@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FonoCleaner — Creare l'installer</title>
+<style>
+  :root{
+    --bg:#141218; --card:#1c1920; --card2:#221e27;
+    --txt:#efeae4; --dim:#a59ea9; --faint:#7c7482;
+    --accent:#9cc7b0; --accent2:#e6b087; --danger:#dc7f8a;
+    --line:rgba(255,255,255,.06);
+  }
+  @media (prefers-color-scheme: light){
+    :root:not([data-theme="dark"]){
+      --bg:#f6f3ef; --card:#fffdfa; --card2:#f1ede8;
+      --txt:#1c1920; --dim:#5a616b; --faint:#8a909a;
+      --accent:#4f8a70; --accent2:#b9784a; --danger:#b5535f;
+      --line:rgba(0,0,0,.08);
+    }
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+    line-height:1.65;padding:0 16px}
+  .wrap{max-width:740px;margin:0 auto;padding:48px 0 80px}
+  .hero{display:flex;align-items:center;gap:18px;margin-bottom:10px}
+  .logo{width:60px;height:60px;border-radius:16px;flex-shrink:0;display:block;
+    box-shadow:0 4px 18px rgba(0,0,0,.35)}
+  h1{font-size:25px;font-weight:800;letter-spacing:-.5px}
+  .sub{color:var(--dim);font-size:14px;margin-top:2px}
+  .intro{color:var(--dim);font-size:15px;margin:18px 0}
+  h2{font-size:17px;font-weight:700;margin:36px 0 12px;
+    padding-bottom:8px;border-bottom:1px solid var(--line);
+    display:flex;align-items:center;gap:9px}
+  h2 .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  p{color:var(--dim);font-size:14px;margin:8px 0}
+  .card{background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:6px 20px;margin:14px 0}
+  .step{display:flex;gap:14px;margin:18px 0}
+  .num{width:28px;height:28px;border-radius:8px;flex-shrink:0;
+    background:var(--accent);color:#06281f;font-weight:800;font-size:14px;
+    display:flex;align-items:center;justify-content:center}
+  .step .body{flex:1}
+  .step h3{font-size:14.5px;font-weight:700;margin:3px 0 4px;color:var(--txt)}
+  b{color:var(--txt)}
+  code{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;
+    background:var(--card2);padding:1px 6px;border-radius:5px;color:var(--accent)}
+  .cmd{display:block;background:var(--card2);border:1px solid var(--line);
+    border-radius:8px;padding:11px 14px;margin:9px 0;color:var(--accent);
+    font-family:ui-monospace,Menlo,monospace;font-size:13px;overflow-x:auto;white-space:pre}
+  .warn{background:rgba(250,184,90,.08);border:1px solid rgba(250,184,90,.25);
+    border-radius:10px;padding:13px 16px;margin:14px 0;font-size:13px;color:var(--txt)}
+  .warn b{color:var(--accent2)}
+  .ok{background:rgba(92,199,176,.08);border:1px solid rgba(92,199,176,.25);
+    border-radius:10px;padding:13px 16px;margin:14px 0;font-size:13px;color:var(--txt)}
+  .ok b{color:var(--accent)}
+  ul{margin:6px 0 6px 2px;list-style:none}
+  li{color:var(--dim);font-size:13.5px;margin:6px 0;padding-left:20px;position:relative}
+  li::before{content:"";position:absolute;left:3px;top:9px;width:5px;height:5px;
+    border-radius:50%;background:var(--accent);opacity:.6}
+  .foot{margin-top:50px;padding-top:20px;border-top:1px solid var(--line);
+    color:var(--faint);font-size:12px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <img class="logo" src="icona.png" alt="FonoCleaner">
+    <div>
+      <h1>Creare l'installer</h1>
+      <div class="sub">Come trasformare il codice sorgente nel file .dmg da regalare agli amici</div>
+    </div>
+  </div>
+
+  <p class="intro">Questa guida è <b style="color:var(--txt)">solo per te</b>, una
+  volta sola. Il pacchetto che hai contiene il <b style="color:var(--txt)">codice</b>
+  di FonoCleaner: per farne un'app vera e un installer <code>.dmg</code> va compilato
+  una volta in Xcode. I tuoi amici non faranno niente di tutto questo: riceveranno
+  solo il <code>.dmg</code> finito.</p>
+
+  <div class="ok">
+    <b>In breve:</b> crei un progetto in Xcode, ci metti dentro i file del pacchetto,
+    premi "Archive" per ottenere <code>FonoCleaner.app</code>, poi lanci uno script che
+    la impacchetta in <code>FonoCleaner.dmg</code>. Sotto, passo per passo.
+  </div>
+
+  <h2><span class="dot"></span>Cosa ti serve</h2>
+  <ul>
+    <li>Un Mac</li>
+    <li><b>Xcode</b> installato (gratis dall'App Store, è grande ~15 GB)</li>
+    <li>Il pacchetto <code>FonoCleaner_App_Sorgente.zip</code> scompattato</li>
+  </ul>
+  <p>Xcode serve <b>solo a te e solo per compilare</b>. Non va dato agli amici.</p>
+
+  <h2><span class="dot"></span>Passo per passo</h2>
+  <div class="card">
+
+    <div class="step"><div class="num">1</div><div class="body">
+      <h3>Crea il progetto</h3>
+      <p style="margin:2px 0">Apri Xcode › <b>File › New › Project</b> › scegli
+      <b>macOS › App</b> › Next. Compila: <b>Product Name</b> = <code>FonoCleaner</code>,
+      <b>Team</b> = None, <b>Interface</b> = SwiftUI, <b>Language</b> = Swift. Salva
+      dove vuoi.</p>
+    </div></div>
+
+    <div class="step"><div class="num">2</div><div class="body">
+      <h3>Sostituisci i file di esempio</h3>
+      <p style="margin:2px 0">Xcode crea dei file <code>.swift</code> di esempio
+      (ContentView, …App). Eliminali (cestino) e <b>trascina dentro</b> i file del
+      pacchetto dalla cartella <code>Normalizzatore/Normalizzatore</code>:
+      <code>NormalizzatoreApp.swift</code>, <code>ContentView.swift</code>,
+      <code>Model.swift</code>, <code>Runner.swift</code>. Spunta
+      <b>"Copy items if needed"</b>. (I nomi dei file restano "Normalizzatore": è
+      normale, sono interni — l'app si chiamerà FonoCleaner.)</p>
+    </div></div>
+
+    <div class="step"><div class="num">3</div><div class="body">
+      <h3>Aggiungi gli script (il motore)</h3>
+      <p style="margin:2px 0">Trascina nel progetto la cartella <code>Resources</code>
+      (con <code>engine.sh</code>, <code>bootstrap.sh</code>, <code>tools.sh</code>).
+      Scegli <b>"Create folder references"</b> così resta una cartella. Verifica che
+      i tre <code>.sh</code> siano in <b>target › Build Phases › Copy Bundle
+      Resources</b>.</p>
+    </div></div>
+
+    <div class="step"><div class="num">4</div><div class="body">
+      <h3>Aggiungi l'icona</h3>
+      <p style="margin:2px 0">Nel pacchetto c'è <code>Assets.xcassets</code> già
+      pronto con l'icona. Elimina l'<code>Assets.xcassets</code> creato da Xcode e
+      trascina al suo posto quello del pacchetto (spunta "Copy items if needed").</p>
+    </div></div>
+
+    <div class="step"><div class="num">5</div><div class="body">
+      <h3>Disattiva la sandbox</h3>
+      <p style="margin:2px 0">L'app deve poter eseguire comandi e installare ffmpeg.
+      Vai su <b>target FonoCleaner › Signing &amp; Capabilities</b>: se c'è <b>App
+      Sandbox</b>, rimuovilo (la X). In <b>Signing</b>: Team = None, certificato =
+      <b>"Sign to Run Locally"</b>.</p>
+    </div></div>
+
+    <div class="step"><div class="num">6</div><div class="body">
+      <h3>Compila ed esporta l'app</h3>
+      <p style="margin:2px 0">In alto scegli lo schema <b>FonoCleaner</b> e <b>My Mac</b>.
+      Poi <b>Product › Archive</b>. Nella finestra Organizer:
+      <b>Distribute App › Custom › Copy App</b> › esporta: dentro trovi
+      <code>FonoCleaner.app</code>.</p>
+    </div></div>
+
+    <div class="step"><div class="num">7</div><div class="body">
+      <h3>Crea il .dmg</h3>
+      <p style="margin:2px 0">Copia <code>FonoCleaner.app</code> nella cartella
+      <code>build_tools</code> del pacchetto. Apri il <b>Terminale</b> dentro quella
+      cartella e lancia:</p>
+      <code class="cmd">bash crea_dmg.sh</code>
+      <p style="margin:2px 0">Ottieni <code>FonoCleaner.dmg</code>: è il file da regalare.
+      Dentro ci sono già l'app, il collegamento ad Applicazioni e i due Leggimi.</p>
+    </div></div>
+
+  </div>
+
+  <h2><span class="dot"></span>Provala, poi distribuiscila</h2>
+  <ul>
+    <li>Apri il <code>.dmg</code>, trascina l'app in Applicazioni, provala sul tuo Mac.</li>
+    <li>Al primo avvio installerà Homebrew + ffmpeg (serve internet, qualche minuto).</li>
+    <li>Agli amici manda il <code>.dmg</code>. Ricorda loro la nota sullo sblocco
+      (clic destro › Apri, o il comando <code>xattr</code> nel Leggimi): l'app non è
+      firmata con un account Apple a pagamento.</li>
+  </ul>
+
+  <div class="warn">
+    <b>Aprire il Terminale nella cartella giusta.</b> Il modo più semplice: in Finder
+    fai <b>clic destro sulla cartella <code>build_tools</code> › Servizi › Nuovo
+    Terminale sulla cartella</b>. Oppure scrivi <code>cd </code> (con lo spazio) nel
+    Terminale e trascina la cartella dentro la finestra: il percorso si incolla da solo.
+  </div>
+
+  <div class="warn">
+    <b>Se "Archive" è grigio.</b> Assicurati che lo schema in alto sia su <b>"My
+    Mac"</b> e non su un simulatore. In alternativa, dopo un semplice <b>Product ›
+    Build</b>, l'app è in
+    <code>~/Library/Developer/Xcode/DerivedData/FonoCleaner-…/Build/Products/</code>
+    (cartella Debug o Release): copia da lì <code>FonoCleaner.app</code>.
+  </div>
+
+  <div class="ok">
+    <b>Compatibilità.</b> L'app richiede <b>macOS 12 (Monterey) o successivo</b>. Su
+    Mac più vecchi non parte. Funziona sia su Apple Silicon (M1/M2/M3…) sia su Intel.
+  </div>
+
+  <p style="margin-top:22px;font-size:13px">Tutti i dettagli sono anche nel file di
+  testo <code>build_tools/ISTRUZIONI_BUILD.txt</code> dentro il pacchetto, se
+  preferisci seguirli da lì.</p>
+
+  <div class="foot">
+    FonoCleaner · guida alla compilazione · da fare una volta sola
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,43 @@
+FONOCLEANER 1.0 — progetto Mac (da compilare in Xcode)
+====================================================
+
+CONTENUTO
+  Progetto Xcode/      il progetto da aprire e compilare
+  build_tools/         lo script per creare il .dmg da inviare agli amici
+  Guide e risorse/     guide HTML (audio, README) e icona
+
+PER OTTENERE L'APP
+  1. Apri  "Progetto Xcode/FonoCleaner.xcodeproj"  con Xcode.
+  2. Menu  Product  ›  Clean Build Folder   (importante la prima volta).
+  3. Premi  ▶  (Run) per provarla, oppure:
+     Product › Archive  per creare l'app da distribuire.
+  4. Per il .dmg: segui build_tools (copia l'app compilata lì dentro
+     e lancia  crea_dmg.sh ). Crea "FonoCleaner 1.0.dmg".
+
+NOTE
+  - Primo avvio dell'app: scarica da sola ffmpeg/sox (serve internet).
+  - Se Xcode mostra "rename.sh couldn't be opened": era un vecchio tab
+    salvato. In questo pacchetto lo stato dell'editor è già pulito, non
+    dovrebbe più comparire. Se lo vedi, chiudi quel tab e basta.
+  - Minimum Deployment: macOS 13.5 (lo scrolling fluido si attiva da 14).
+
+COSA FA LA 1.0
+  - Suono: Ricampiona e converti (da 96/192 kHz a 48 o 44.1 con SoX;
+    conversione tra WAV, AIFF e FLAC con livello di compressione FLAC;
+    tag e copertine conservati) e Normalizza (LUFS + true peak, salta i
+    brani già normalizzati grazie al tag invisibile FONOCLEANER_NORM).
+  - Ordine: Pulizia e Rinomina e maiuscole (partono subito, senza Anteprima).
+  - Salute: il controllo della libreria, stile CleanMyMac. Una scansione
+    che non tocca niente: file di servizio, file di analisi delle DAW,
+    cartelle vuote, nomi, brani da normalizzare e, se spuntati, loudness
+    fuori target, file rotti, doppioni e falso stereo. Mostra dove va lo
+    spazio, gestisce quarantene e copie, le voci si possono ignorare.
+    "Sistema tutto" apre l'Avvio veloce.
+  - Avvio veloce con conferma, su copia o sugli originali.
+  - Preset, tastiera, italiano e inglese.
+
+FILE IN Resources
+  engine.sh (normalizza), convert.py + tagmap.py (converti), scan.py
+  (controllo), normtag.py (marcatore), copytags.py, cleanup.sh,
+  rename.py + common.py (rinomina; rename.sh resta come riserva senza
+  Python), health.py, bootstrap.sh, tools.sh. Xcode li include da solo.

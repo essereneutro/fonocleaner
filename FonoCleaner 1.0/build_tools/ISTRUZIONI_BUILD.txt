@@ -1,0 +1,132 @@
+================================================================================
+  COME COSTRUIRE L'APP (da fare una volta, su Mac con Xcode)
+================================================================================
+
+Questo pacchetto contiene il CODICE dell'app. Per trasformarlo in un'app vera e
+in un .dmg da dare agli amici, va compilato una volta in Xcode. Gli amici NON
+devono fare niente di tutto questo: ricevono solo il .dmg finito.
+
+
+COSA TI SERVE (solo a te, una volta)
+--------------------------------------------------------------------------------
+- Un Mac
+- Xcode installato (gratis dall'App Store, ~15 GB)
+
+
+PASSO 1 — CREA IL PROGETTO XCODE
+--------------------------------------------------------------------------------
+1. Apri Xcode > File > New > Project
+2. Scegli: macOS > App > Next
+3. Compila:
+   - Product Name:  FonoCleaner
+   - Team:          Nessuno (lascia "None")
+   - Interface:     SwiftUI
+   - Language:      Swift
+4. Salva il progetto dove vuoi.
+
+   NOTA: i file .swift del pacchetto si chiamano ancora "Normalizzatore..."
+   all'interno (NormalizzatoreApp.swift ecc.): va benissimo, sono solo nomi
+   interni. Quello che vedono gli amici è "FonoCleaner" (impostato in Info.plist).
+
+
+PASSO 2 — SOSTITUISCI I FILE CON QUELLI DEL PACCHETTO
+--------------------------------------------------------------------------------
+Nel progetto appena creato, Xcode ha generato alcuni file .swift di esempio.
+Vanno sostituiti con quelli della cartella "Normalizzatore/Normalizzatore":
+
+1. Nel navigatore di Xcode (colonna sinistra), elimina il file
+   "ContentView.swift" di esempio e il file "...App.swift" di esempio
+   (sposta nel cestino).
+
+2. Trascina dentro il progetto Xcode questi file (dalla cartella del pacchetto):
+   - NormalizzatoreApp.swift
+   - ContentView.swift
+   - Model.swift
+   - Runner.swift
+   Quando chiede, spunta "Copy items if needed".
+
+
+PASSO 3 — AGGIUNGI GLI SCRIPT COME RISORSE
+--------------------------------------------------------------------------------
+Gli script shell (il motore) vanno inclusi nell'app come risorse:
+
+1. Trascina la cartella "Resources" (con dentro engine.sh, bootstrap.sh,
+   tools.sh) dentro il progetto Xcode.
+2. Quando chiede: spunta "Copy items if needed" e scegli
+   "Create folder references" (così resta una cartella "Resources").
+3. Verifica che i tre .sh compaiano in: target > Build Phases > Copy Bundle Resources.
+   Se non ci sono, trascinaceli.
+
+
+PASSO 3b — AGGIUNGI L'ICONA
+--------------------------------------------------------------------------------
+L'icona e' gia' pronta nel pacchetto, dentro:
+   Normalizzatore/Normalizzatore/Assets.xcassets/
+
+Due modi, scegli il piu' comodo:
+
+ A) Se Xcode ha gia' creato un "Assets.xcassets" nel progetto (di solito si):
+    - Nel navigatore, elimina l'"Assets.xcassets" generato da Xcode.
+    - Trascina dentro il progetto la cartella "Assets.xcassets" del pacchetto
+      (quella con dentro "AppIcon.appiconset"). Spunta "Copy items if needed".
+
+ B) In alternativa, apri l'Assets.xcassets del progetto, seleziona "AppIcon" e
+    trascina le immagini da "AppIcon.appiconset" nei rispettivi riquadri.
+
+Poi: target "FonoCleaner" > scheda "General" > "App Icons and Launch Screen" >
+App Icon = "AppIcon". (Di norma e' gia' impostato cosi'.)
+
+
+PASSO 4 — DISATTIVA LA SANDBOX
+--------------------------------------------------------------------------------
+L'app deve poter eseguire comandi e installare ffmpeg, quindi NON va in sandbox.
+
+1. Seleziona il progetto (icona blu in alto) > target "FonoCleaner"
+2. Scheda "Signing & Capabilities"
+3. Se è presente "App Sandbox", rimuovilo (clic sulla X).
+4. In "Signing": Team = None. Signing Certificate = "Sign to Run Locally"
+   (va benissimo, è l'app non firmata per uso tra amici).
+
+
+PASSO 5 — COMPILA
+--------------------------------------------------------------------------------
+1. In alto, scegli lo schema "FonoCleaner" e "My Mac".
+2. Menu Product > Scheme > Edit Scheme > Run > Build Configuration = Release
+   (per un'app più veloce; opzionale).
+3. Product > Build  (oppure il tasto Play per provarla subito).
+
+Per ottenere l'app come file:
+4. Product > Archive  (se "Archive" è grigio, assicurati che lo schema sia su
+   "My Mac" e non su un simulatore).
+5. Nella finestra Organizer: Distribute App > Custom > Copy App >
+   esporta la cartella: dentro troverai "FonoCleaner.app".
+
+   (In alternativa, più veloce: dopo un Build, trovi l'app in
+    ~/Library/Developer/Xcode/DerivedData/FonoCleaner-.../Build/Products/
+    Release/ oppure Debug/ — copia da lì "FonoCleaner.app".)
+
+
+PASSO 6 — CREA IL DMG
+--------------------------------------------------------------------------------
+1. Copia "FonoCleaner.app" nella cartella "build_tools" di questo pacchetto.
+2. In Terminale, dentro "build_tools":
+       bash crea_dmg.sh
+3. Ottieni "FonoCleaner.dmg" — questo è il file da dare agli amici.
+
+
+PASSO 7 — PROVA E DISTRIBUISCI
+--------------------------------------------------------------------------------
+- Apri il .dmg, trascina l'app in Applicazioni, provala sul tuo Mac.
+- Al primo avvio l'app installerà Homebrew + ffmpeg (serve internet).
+- Per gli amici: mandagli il .dmg e il Leggimi (README.html è già dentro il dmg).
+  Ricordagli la nota sullo sblocco (clic destro > Apri, o il comando xattr nel
+  README) perché l'app non è firmata con account Apple a pagamento.
+
+
+NOTE
+--------------------------------------------------------------------------------
+- Se un amico ha un Mac molto vecchio (prima di macOS 12 Monterey) l'app non
+  parte: richiede macOS 12 o superiore.
+- Tutto il lavoro resta sul Mac dell'utente: nessun dato viene inviato online
+  (l'unica connessione serve per scaricare Homebrew/ffmpeg la prima volta).
+================================================================================
