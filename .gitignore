@@ -1,0 +1,20 @@
+# macOS
+.DS_Store
+._*
+
+# Xcode
+xcuserdata/
+DerivedData/
+build/
+*.xcuserstate
+
+# Python
+__pycache__/
+*.pyc
+dist/
+*.spec
+
+# compiled apps
+*.app
+*.dmg
+*.exe
