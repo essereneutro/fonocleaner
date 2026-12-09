@@ -37,6 +37,7 @@ Get the latest version from **[Releases](../../releases)**.
 - **Mac:** if Homebrew is not installed, the app installs it and macOS asks for your password (admin user). It can take 10–20 minutes. The password is not stored.
 - **Mac:** the app is not signed. The first time, open it with right-click → **Open**, or go to System Settings → Privacy & Security → **Open Anyway**.
 - **Windows:** if SmartScreen appears, click **More info → Run anyway**.
+- **Antivirus:** a few engines may flag the app with generic or AI-based detections (common for apps built with PyInstaller or that download tools on first launch). These are false positives: the source code is public. See the VirusTotal links in [Releases](../../releases).
 
 ## Privacy
 
@@ -67,5 +68,6 @@ Gli originali restano intatti: i risultati vanno in una nuova cartella accanto, 
 
 **Scarica** l'ultima versione da **[Releases](../../releases)**.
 Al primo avvio l'app scarica i suoi strumenti (serve internet una volta). Su Mac, se manca Homebrew, lo installa e macOS chiede la password. L'app non è firmata: la prima volta aprila con clic destro → **Apri** (Mac) o **Ulteriori informazioni → Esegui comunque** (Windows).
+Alcuni antivirus possono segnalare l'app con rilevamenti generici: sono falsi positivi, il codice è pubblico (link VirusTotal nelle [Releases](../../releases)).
 
 Tutto avviene sul tuo computer: FonoCleaner non raccoglie dati.
